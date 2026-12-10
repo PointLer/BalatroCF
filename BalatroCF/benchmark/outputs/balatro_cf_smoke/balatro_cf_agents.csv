@@ -1,0 +1,4 @@
+﻿agent_id,runs,mean_normalized_regret,legal_action_rate,causal_flip_accuracy,invariance_error,reliability_at_3,avg_tokens,avg_latency_seconds,estimated_cost_usd
+greedy_economy,27,0.610569403714565,1.0,0.0,0.0,0.0,0,7.25925848301914e-06,0.0
+random,27,0.45849838632096696,1.0,0.1111111111111111,0.6666666666666666,0.0,0,1.3792594135911376e-05,0.0
+rollout_reference,27,0.0,1.0,1.0,0.0,1.0,0,1.0177777666184637e-05,0.0

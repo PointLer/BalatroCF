@@ -1,0 +1,38 @@
+{
+  "protocol_id": "BCF-PROTOCOL-001",
+  "frozen_at": null,
+  "game": {
+    "balatro_version": "FILL_BEFORE_PILOT",
+    "lovely_version": "FILL_BEFORE_PILOT",
+    "steamodded_version": "FILL_BEFORE_PILOT",
+    "balatrobot_version": "1.5.0",
+    "balatrobot_commit": "FILL_BEFORE_PILOT",
+    "deck": "RED",
+    "stake": "WHITE"
+  },
+  "dataset": {
+    "candidate_states": 160,
+    "base_states": 100,
+    "decision_items": 300,
+    "dev_seeds": 10,
+    "test_seeds": 30,
+    "ante_min": 2,
+    "ante_max": 6
+  },
+  "rollout": {
+    "continuations_per_action": 20,
+    "horizon_blinds": 2,
+    "common_seed": 20260901,
+    "weights": {"clear_two_blinds": 0.7, "chip_ratio": 0.2, "economy": 0.1},
+    "economy_scale": 25.0
+  },
+  "models": [
+    {"agent_id": "openai-gpt-5", "adapter": "openai-responses", "model": "gpt-5"},
+    {"agent_id": "openai-gpt-5-mini", "adapter": "openai-responses", "model": "gpt-5-mini"},
+    {"agent_id": "qwen3-8b-4bit", "adapter": "openai-chat", "model": "Qwen3-8B-Instruct"},
+    {"agent_id": "qwen3-14b-4bit", "adapter": "openai-chat", "model": "Qwen3-14B-Instruct"}
+  ],
+  "repeats": 3,
+  "regret_threshold": 0.1,
+  "full_game_validation_seeds": 15
+}

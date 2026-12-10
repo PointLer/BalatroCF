@@ -1,0 +1,6 @@
+family,audit_id,engine_level_support,downstream_replay_verified,control_engine_unchanged,stage_b_confirmed,final_pair,status,changed_field,evidence_path,notes
+money_threshold,SUPP-AUDIT-MONEY-20260913,true,false,true,false,0,CANDIDATE_ONLY,money,runtime_audit_20260913.json,"Real RPC money 7->8; preference flip and independent reference still pending"
+hands_discards,SUPP-AUDIT-HANDS-20260913,true,false,pending,false,0,PENDING_REPLAY,hands,runtime_audit_20260913.json,"set(hands=1) returned live round counter; control replay and downstream persistence not confirmed"
+hands_discards,SUPP-AUDIT-DISCARDS-20260913,true,false,pending,false,0,PENDING_REPLAY,discards,runtime_audit_20260913.json,"set(discards=1) returned live round counter; control replay and downstream persistence not confirmed"
+joker_slot_pressure,SUPP-AUDIT-SLOT-20260915,false,false,unknown,false,0,NOT_CONFIRMATORY_READY,joker_slots,,"No direct setter; buy/sell would change money, Joker composition and inventory"
+joker_property,SUPP-AUDIT-PROPERTY-20260915,declared_via_add,false,unknown,false,0,PENDING_LIVE_BRANCH,edition_eternal_perishable_rental,installed_openrpc_sha256_FA8FE0559B3EFA1155DCFCE2152F6A6D90486AF6CE081BB92720FD7CBDC52FBE,"Installed add endpoint supports properties; live common-parent add/reload/diff audit blocked by RPC outage"

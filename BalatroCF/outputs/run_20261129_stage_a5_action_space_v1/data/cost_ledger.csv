@@ -1,0 +1,11 @@
+cost_type,quantity,unit,measurement_scope,notes
+new_game_attempts,0,games,stage_a5_run,no new full game or local live trajectory
+new_seeds,0,seeds,stage_a5_run,existing 13 checkpoint records only
+state_changing_rpc,0,calls,stage_a5_run,no load/action/save requests
+all_live_rpc,0,calls,stage_a5_run,port 12346 not listening
+llm_or_paid_api,0,calls,stage_a5_run,forbidden by task
+live_engine_wall_time,0,minutes,stage_a5_run,no live engine started
+historical_checkpoints_audited,13,states,offline_reuse,8 Ante 1 and 5 Ante 3
+offline_rule_policy_selections,39,decisions,offline_nonexecuting_smoke,13 states times 3 policies; no quality claim
+offline_audit_elapsed,0.45696,seconds,python_audit_script,measured process elapsed
+regression_tests,65,passed,pytest,pytest -q benchmark/tests; 0.53 seconds

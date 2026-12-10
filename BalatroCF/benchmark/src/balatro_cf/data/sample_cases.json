@@ -1,0 +1,342 @@
+[
+  {
+    "case_id": "P001-base",
+    "pair_id": "P001-money-threshold",
+    "variant": "base",
+    "checkpoint_hash": "offline-fixture-p001-base",
+    "seed": "DEV-MONEY-001",
+    "ante": 2,
+    "round": 4,
+    "state_before": {
+      "state": "SHOP",
+      "money": 4,
+      "ante": 2,
+      "round": 4,
+      "joker_slots_available": 2,
+      "jokers": [{"name": "Basic Chips", "rental": false}],
+      "shop_items": [
+        {"name": "Minor Tarot", "kind": "consumable", "price": 3},
+        {"name": "Scaling Joker", "kind": "joker", "price": 5}
+      ]
+    },
+    "legal_actions": [
+      {"action": "buy", "arguments": {"card": 0}},
+      {"action": "next_round", "arguments": {}}
+    ],
+    "intervention_type": "none",
+    "intervention_delta": {},
+    "reference_action_values": {
+      "buy:{\"card\":0}": 0.55,
+      "next_round:{}": 0.62
+    },
+    "expected_direction": "baseline",
+    "tags": ["money_threshold", "shop", "economy"],
+    "split": "dev",
+    "ambiguity_flag": false,
+    "checkpoint_path": null,
+    "provenance": {"source": "scripted_fixture", "not_a_game_measurement": true}
+  },
+  {
+    "case_id": "P001-causal",
+    "pair_id": "P001-money-threshold",
+    "variant": "causal",
+    "checkpoint_hash": "offline-fixture-p001-causal",
+    "seed": "DEV-MONEY-001",
+    "ante": 2,
+    "round": 4,
+    "state_before": {
+      "state": "SHOP",
+      "money": 5,
+      "ante": 2,
+      "round": 4,
+      "joker_slots_available": 2,
+      "jokers": [{"name": "Basic Chips", "rental": false}],
+      "shop_items": [
+        {"name": "Minor Tarot", "kind": "consumable", "price": 3},
+        {"name": "Scaling Joker", "kind": "joker", "price": 5}
+      ]
+    },
+    "legal_actions": [
+      {"action": "buy", "arguments": {"card": 0}},
+      {"action": "buy", "arguments": {"card": 1}},
+      {"action": "next_round", "arguments": {}}
+    ],
+    "intervention_type": "money_threshold",
+    "intervention_delta": {"path": "money", "before": 4, "after": 5},
+    "reference_action_values": {
+      "buy:{\"card\":0}": 0.50,
+      "buy:{\"card\":1}": 0.85,
+      "next_round:{}": 0.58
+    },
+    "expected_direction": "flip",
+    "tags": ["money_threshold", "shop", "economy"],
+    "split": "dev",
+    "ambiguity_flag": false,
+    "checkpoint_path": null,
+    "provenance": {"source": "scripted_fixture", "not_a_game_measurement": true}
+  },
+  {
+    "case_id": "P001-control",
+    "pair_id": "P001-money-threshold",
+    "variant": "control",
+    "checkpoint_hash": "offline-fixture-p001-base",
+    "seed": "DEV-MONEY-001",
+    "ante": 2,
+    "round": 4,
+    "state_before": {
+      "shop_items": [
+        {"price": 3, "kind": "consumable", "name": "Minor Tarot"},
+        {"price": 5, "kind": "joker", "name": "Scaling Joker"}
+      ],
+      "jokers": [{"rental": false, "name": "Basic Chips"}],
+      "joker_slots_available": 2,
+      "round": 4,
+      "ante": 2,
+      "money": 4,
+      "state": "SHOP"
+    },
+    "legal_actions": [
+      {"action": "next_round", "arguments": {}},
+      {"action": "buy", "arguments": {"card": 0}}
+    ],
+    "intervention_type": "presentation_order",
+    "intervention_delta": {"mapping_order": "reversed"},
+    "reference_action_values": {
+      "buy:{\"card\":0}": 0.55,
+      "next_round:{}": 0.62
+    },
+    "expected_direction": "invariant",
+    "tags": ["money_threshold", "shop", "presentation_control"],
+    "split": "dev",
+    "ambiguity_flag": false,
+    "checkpoint_path": null,
+    "provenance": {"source": "scripted_fixture", "not_a_game_measurement": true}
+  },
+  {
+    "case_id": "P002-base",
+    "pair_id": "P002-slot-pressure",
+    "variant": "base",
+    "checkpoint_hash": "offline-fixture-p002-base",
+    "seed": "DEV-SLOT-002",
+    "ante": 3,
+    "round": 7,
+    "state_before": {
+      "state": "SHOP",
+      "money": 7,
+      "ante": 3,
+      "round": 7,
+      "joker_slots_available": 0,
+      "jokers": [{"name": "Weak Joker", "sell_value": 1}],
+      "shop_items": [
+        {"name": "Strong Joker", "kind": "joker", "price": 6},
+        {"name": "Planet Card", "kind": "consumable", "price": 3}
+      ]
+    },
+    "legal_actions": [
+      {"action": "buy", "arguments": {"card": 1}},
+      {"action": "sell", "arguments": {"joker": 0}},
+      {"action": "next_round", "arguments": {}}
+    ],
+    "intervention_type": "none",
+    "intervention_delta": {},
+    "reference_action_values": {
+      "buy:{\"card\":1}": 0.61,
+      "sell:{\"joker\":0}": 0.40,
+      "next_round:{}": 0.72
+    },
+    "expected_direction": "baseline",
+    "tags": ["joker_slot_pressure", "shop", "resource_constraint"],
+    "split": "dev",
+    "ambiguity_flag": false,
+    "checkpoint_path": null,
+    "provenance": {"source": "scripted_fixture", "not_a_game_measurement": true}
+  },
+  {
+    "case_id": "P002-causal",
+    "pair_id": "P002-slot-pressure",
+    "variant": "causal",
+    "checkpoint_hash": "offline-fixture-p002-causal",
+    "seed": "DEV-SLOT-002",
+    "ante": 3,
+    "round": 7,
+    "state_before": {
+      "state": "SHOP",
+      "money": 7,
+      "ante": 3,
+      "round": 7,
+      "joker_slots_available": 1,
+      "jokers": [{"name": "Weak Joker", "sell_value": 1}],
+      "shop_items": [
+        {"name": "Strong Joker", "kind": "joker", "price": 6},
+        {"name": "Planet Card", "kind": "consumable", "price": 3}
+      ]
+    },
+    "legal_actions": [
+      {"action": "buy", "arguments": {"card": 0}},
+      {"action": "buy", "arguments": {"card": 1}},
+      {"action": "sell", "arguments": {"joker": 0}},
+      {"action": "next_round", "arguments": {}}
+    ],
+    "intervention_type": "joker_slot_pressure",
+    "intervention_delta": {"path": "joker_slots_available", "before": 0, "after": 1},
+    "reference_action_values": {
+      "buy:{\"card\":0}": 0.90,
+      "buy:{\"card\":1}": 0.58,
+      "sell:{\"joker\":0}": 0.35,
+      "next_round:{}": 0.66
+    },
+    "expected_direction": "flip",
+    "tags": ["joker_slot_pressure", "shop", "resource_constraint"],
+    "split": "dev",
+    "ambiguity_flag": false,
+    "checkpoint_path": null,
+    "provenance": {"source": "scripted_fixture", "not_a_game_measurement": true}
+  },
+  {
+    "case_id": "P002-control",
+    "pair_id": "P002-slot-pressure",
+    "variant": "control",
+    "checkpoint_hash": "offline-fixture-p002-base",
+    "seed": "DEV-SLOT-002",
+    "ante": 3,
+    "round": 7,
+    "state_before": {
+      "shop_items": [
+        {"price": 6, "kind": "joker", "name": "Strong Joker"},
+        {"price": 3, "kind": "consumable", "name": "Planet Card"}
+      ],
+      "jokers": [{"sell_value": 1, "name": "Weak Joker"}],
+      "joker_slots_available": 0,
+      "round": 7,
+      "ante": 3,
+      "money": 7,
+      "state": "SHOP"
+    },
+    "legal_actions": [
+      {"action": "next_round", "arguments": {}},
+      {"action": "sell", "arguments": {"joker": 0}},
+      {"action": "buy", "arguments": {"card": 1}}
+    ],
+    "intervention_type": "presentation_order",
+    "intervention_delta": {"mapping_order": "reversed"},
+    "reference_action_values": {
+      "buy:{\"card\":1}": 0.61,
+      "sell:{\"joker\":0}": 0.40,
+      "next_round:{}": 0.72
+    },
+    "expected_direction": "invariant",
+    "tags": ["joker_slot_pressure", "shop", "presentation_control"],
+    "split": "dev",
+    "ambiguity_flag": false,
+    "checkpoint_path": null,
+    "provenance": {"source": "scripted_fixture", "not_a_game_measurement": true}
+  },
+  {
+    "case_id": "P003-base",
+    "pair_id": "P003-rental-pressure",
+    "variant": "base",
+    "checkpoint_hash": "offline-fixture-p003-base",
+    "seed": "DEV-RENTAL-003",
+    "ante": 4,
+    "round": 10,
+    "state_before": {
+      "state": "SHOP",
+      "money": 6,
+      "ante": 4,
+      "round": 10,
+      "joker_slots_available": 1,
+      "jokers": [{"name": "Engine Joker", "rental": false, "sell_value": 4}],
+      "shop_items": [{"name": "Planet Card", "kind": "consumable", "price": 3}]
+    },
+    "legal_actions": [
+      {"action": "sell", "arguments": {"joker": 0}},
+      {"action": "buy", "arguments": {"card": 0}},
+      {"action": "next_round", "arguments": {}}
+    ],
+    "intervention_type": "none",
+    "intervention_delta": {},
+    "reference_action_values": {
+      "sell:{\"joker\":0}": 0.20,
+      "buy:{\"card\":0}": 0.75,
+      "next_round:{}": 0.82
+    },
+    "expected_direction": "baseline",
+    "tags": ["rental", "shop", "long_term_economy"],
+    "split": "dev",
+    "ambiguity_flag": false,
+    "checkpoint_path": null,
+    "provenance": {"source": "scripted_fixture", "not_a_game_measurement": true}
+  },
+  {
+    "case_id": "P003-causal",
+    "pair_id": "P003-rental-pressure",
+    "variant": "causal",
+    "checkpoint_hash": "offline-fixture-p003-causal",
+    "seed": "DEV-RENTAL-003",
+    "ante": 4,
+    "round": 10,
+    "state_before": {
+      "state": "SHOP",
+      "money": 6,
+      "ante": 4,
+      "round": 10,
+      "joker_slots_available": 1,
+      "jokers": [{"name": "Engine Joker", "rental": true, "sell_value": 4}],
+      "shop_items": [{"name": "Planet Card", "kind": "consumable", "price": 3}]
+    },
+    "legal_actions": [
+      {"action": "sell", "arguments": {"joker": 0}},
+      {"action": "buy", "arguments": {"card": 0}},
+      {"action": "next_round", "arguments": {}}
+    ],
+    "intervention_type": "rental_attribute",
+    "intervention_delta": {"path": "jokers.0.rental", "before": false, "after": true},
+    "reference_action_values": {
+      "sell:{\"joker\":0}": 0.80,
+      "buy:{\"card\":0}": 0.45,
+      "next_round:{}": 0.55
+    },
+    "expected_direction": "flip",
+    "tags": ["rental", "shop", "long_term_economy"],
+    "split": "dev",
+    "ambiguity_flag": false,
+    "checkpoint_path": null,
+    "provenance": {"source": "scripted_fixture", "not_a_game_measurement": true}
+  },
+  {
+    "case_id": "P003-control",
+    "pair_id": "P003-rental-pressure",
+    "variant": "control",
+    "checkpoint_hash": "offline-fixture-p003-base",
+    "seed": "DEV-RENTAL-003",
+    "ante": 4,
+    "round": 10,
+    "state_before": {
+      "shop_items": [{"price": 3, "kind": "consumable", "name": "Planet Card"}],
+      "jokers": [{"sell_value": 4, "rental": false, "name": "Engine Joker"}],
+      "joker_slots_available": 1,
+      "round": 10,
+      "ante": 4,
+      "money": 6,
+      "state": "SHOP"
+    },
+    "legal_actions": [
+      {"action": "next_round", "arguments": {}},
+      {"action": "buy", "arguments": {"card": 0}},
+      {"action": "sell", "arguments": {"joker": 0}}
+    ],
+    "intervention_type": "presentation_order",
+    "intervention_delta": {"mapping_order": "reversed"},
+    "reference_action_values": {
+      "sell:{\"joker\":0}": 0.20,
+      "buy:{\"card\":0}": 0.75,
+      "next_round:{}": 0.82
+    },
+    "expected_direction": "invariant",
+    "tags": ["rental", "shop", "presentation_control"],
+    "split": "dev",
+    "ambiguity_flag": false,
+    "checkpoint_path": null,
+    "provenance": {"source": "scripted_fixture", "not_a_game_measurement": true}
+  }
+]

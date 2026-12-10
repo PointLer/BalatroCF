@@ -1,0 +1,8 @@
+# A6 offline closeout diagnostic
+
+- Live collector completed all six frozen trace rows, ran the final checkpoint restore/branch audit, and returned the game to `MENU`.
+- The executor then exited with a Python `NameError` in `summarize_records()` at the `checkpoint_count` cost-summary field: `checkpoint_rows` had been defined only in a different function. This occurred after raw capture and audit files had been written; no live RPC retry or game restart followed.
+- Minimal reporting-only fix: derive `checkpoint_rows` from `decision_rows` that contain `checkpoint_path`. Also resolve the recorded policy label from the raw game row's `agent_id` when writing the derived cost summary. Added an offline-only `rebuild_a6_summaries.py` that reads the existing JSONL/JSON evidence and calls the summarizer; it has no RPC client calls.
+- Verification: `python -m py_compile outputs/run_20261201_stage_a6_01/scripts/stage_a6_execute.py outputs/run_20261201_stage_a6_01/scripts/rebuild_a6_summaries.py` passed; offline helper returned `OFFLINE_SUMMARY_PASS` for 6 game rows, 167 decision/transition rows, 18 restore rows, and 6 branch attempts. The summary was regenerated once after the label fix and once after adding the explicit scoped cost metrics; no raw logs or frozen inputs were altered.
+- Evidence retained: `data/full_game_runs.jsonl`, `data/a6_decisions.jsonl`, `data/checkpoint_restore_audit.json`, `data/alternate_branch_validation.json`, `logs/rpc_cost_log.jsonl`, and prior summary snapshots named `*_summary_v1.*` / `*_after_raw_collection_pre_summary_fix.*`.
+- Scope: this repair affects only derived reports and manifests. It does not change agent policy, observations, action validation, protocol, seed schedule, scoring, or live experimental behavior.

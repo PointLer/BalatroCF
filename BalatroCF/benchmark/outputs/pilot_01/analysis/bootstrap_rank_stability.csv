@@ -1,0 +1,10 @@
+﻿evaluation,budget,spearman_point,spearman_ci_low,spearman_ci_high,rank_ci_width,resamples,cluster,note
+ordinary_checkpoint,4,-0.7805,-1.0,-0.5,0.5,1000,seed,same indices within system; exploratory
+ordinary_checkpoint,8,-0.911,-1.0,-0.5,0.5,1000,seed,same indices within system; exploratory
+ordinary_checkpoint,12,-0.941,-1.0,-0.5,0.5,1000,seed,same indices within system; exploratory
+ordinary_checkpoint,20,-0.9855,-1.0,-0.5,0.5,1000,seed,same indices within system; exploratory
+Balatro-CF,4,-0.7805,-1.0,-0.5,0.5,1000,seed,same indices within system; exploratory
+Balatro-CF,8,-0.911,-1.0,-0.5,0.5,1000,seed,same indices within system; exploratory
+Balatro-CF,12,-0.941,-1.0,-0.5,0.5,1000,seed,same indices within system; exploratory
+Balatro-CF,20,-0.9855,-1.0,-0.5,0.5,1000,seed,same indices within system; exploratory
+model_gradient,qwen2.5-7b,,,,,0,pair,"CF metrics: regret=0.0556, causal_flip=0.8333, reliability=0.9444; full-game rank correlation not estimable because all systems are 0/20 wins."

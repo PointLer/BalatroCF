@@ -1,0 +1,32 @@
+# Balatro-CF Pilot-01 frozen environment
+
+Freeze ID: `PILOT01-STAGE2-20260910-170517`
+Frozen at: 2026-09-10 17:05:17 +08:00 (after the documented BalatroBot start.lua compatibility patch)
+Protocol: `BCF-PROTOCOL-001` (2026-09-01), SHA256 `9EEE5C8ED4ECA04DCCC46C8A9AD12D4ACABA5844E56531FAD6DC5B44466DBFED`
+Rollout implementation SHA256: `C18A68E9340EF75781904BD64F788667392E8D0DE86CD5A6248274DF06107DCF`
+
+## Game and mods
+
+- Balatro executable: `E:\Software\Steam\steamapps\common\Balatro\Balatro.exe`
+- Balatro version: `11.5`; Steam build: `17459173`
+- Balatro executable SHA256: `0D75FE164ACCF3312734D4B37AC98788DD15F0B8E4F9BB8B7F90C4E59DE93F47`
+- Lovely Injector: `v0.9.0`; installed `version.dll` SHA256 `CCFED59E4D245B7802C684FC86708E0A937F584D6E07D1ECC11E8EAE22F9FC1A`
+- Steamodded: release `26.829.0`; manifest `1.1814.0`
+- DebugPlus: `v1.5.3`; commit `c5bc2b9bf19cbab39c555b38fd2376deb5963871`
+- BalatroBot Lua mod: source tag `v1.5.2`, commit `9052d76f14723293f6c6b2cecaa791a5c4ae68f3`; Lua manifest `1.5.1`
+- BalatroBot CLI: PyPI `1.5.2`; wheel SHA256 `0507542449BD614256B0C1468C7899185370D886485190F1B7D7F40BA77C9535`
+- BalatroBot `start.lua` compatibility patch: installed path `C:\Users\Admin\AppData\Roaming\Balatro\Mods\balatrobot\src\lua\endpoints\start.lua`; patched SHA256 `A570EEDA8DAA6F7FF75BD06AF1A9E6022ECFB1D4B900E342341E088547AC89EA`; original backed up as `start.lua.stage2_backup_20260910`.
+- Patch scope: guard the optional `G.GAME.viewed_back` call when starting a run; no protocol, metric, rollout, or inclusion-rule changes.
+
+## Fixed experiment settings
+
+- Deck: Red Deck; stake: White Stake
+- Decision state: SHOP
+- Rollout horizon: 2 blinds
+- Continuation policy: repository `FrozenRandomHandPolicy`
+- Value: `0.70 * clear_two_blinds + 0.20 * clipped_terminal_chip_ratio + 0.10 * normalized_economy`
+- Reference CI: repository bootstrap mean 95% CI
+- Inclusion: repository `confident_best` and `pair_is_primary_eligible` rules
+- Formal data split: five held-out seeds; development-only cases from the previous run remain outside the formal set
+
+After this freeze, formal data must use this game/mod/protocol combination. Any change requires a new freeze ID and a separate run.

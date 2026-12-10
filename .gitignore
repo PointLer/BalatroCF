@@ -1,0 +1,94 @@
+# === Secrets & Credentials (never commit) ===
+.secrets/
+**/.secrets/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# === Python / Build / Cache / OS ===
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.cache/
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+Thumbs.db
+.DS_Store
+
+# === Large Offline Archives, Binaries, PDFs, Raw Logs & Checkpoints ===
+文件校验清单.csv
+*.jsonl
+*.log
+*.jkr
+*.gz
+*.zip
+*.dll
+*.disabled
+*.disabled_diag
+*.backup
+*.pdf
+
+# Raw directories & paper folders
+BalatroCF/Balatro_CF/
+BalatroCF/logs/
+BalatroCF/checkpoints/
+BalatroCF/data/
+
+# === Exclude Raw Data Inside Outputs While Keeping Core Reports & Summary Tables ===
+BalatroCF/outputs/runtime_logs/
+BalatroCF/outputs/pilot_01/
+BalatroCF/outputs/run_20260923_*/
+BalatroCF/outputs/run_20260924_000001_*/
+BalatroCF/outputs/run_20261116_*/
+BalatroCF/outputs/run_20261117_*/
+BalatroCF/outputs/run_20261119_*/
+BalatroCF/outputs/run_20261120_*/
+BalatroCF/outputs/run_20261121_*/
+BalatroCF/outputs/run_20261122_*/
+BalatroCF/outputs/run_20261123_*/
+BalatroCF/outputs/run_20261124_0*/
+BalatroCF/outputs/run_20261124_1*/
+
+# Exclude raw/runtime/log/checkpoint/script dumps inside kept output runs
+BalatroCF/outputs/**/raw/
+BalatroCF/outputs/**/runtime/
+BalatroCF/outputs/**/logs/
+BalatroCF/outputs/**/checkpoints/
+BalatroCF/outputs/**/snapshots/
+BalatroCF/outputs/**/traces/
+BalatroCF/outputs/**/dev/
+BalatroCF/outputs/**/scripts/
+BalatroCF/outputs/**/config/
+BalatroCF/outputs/run_20261201_stage_a6_01/data/
+BalatroCF/outputs/**/*.json
+BalatroCF/outputs/**/*.lua
+BalatroCF/outputs/**/r1_relational_predictions.csv
+BalatroCF/outputs/**/prediction_results.csv
+BalatroCF/outputs/**/candidate_summary.csv
+BalatroCF/outputs/**/*_before_collection.md
+BalatroCF/outputs/**/*_after_raw_collection_pre_summary_fix.csv
+BalatroCF/outputs/**/*_summary_v1.csv
+
+# Exclude failed/superseded early R0/R1 dev & early egcpd scratch runs (keep v3 authoritative runs + key milestone reports)
+BalatroCF/outputs/egcpd/r0/run_20261009_r0_dev/
+BalatroCF/outputs/egcpd/r0/run_20261009_r0_dev_v2/
+BalatroCF/outputs/egcpd/r1/run_20261009_r1_mechanism_sensitivity/
+BalatroCF/outputs/egcpd/r1/run_20261009_r1_mechanism_sensitivity_v2/
+BalatroCF/outputs/egcpd/run_20260929_*/
+BalatroCF/outputs/egcpd/run_20260930_*/
+BalatroCF/outputs/egcpd/run_20261004_*/
+BalatroCF/outputs/c_pilot_01/run_*/
+
+# Inside benchmark/outputs: keep pilot_01 reports, summary CSVs, and figures; ignore raw dumps & watch screenshots
+BalatroCF/benchmark/outputs/watch/
+BalatroCF/benchmark/outputs/**/*.json
+BalatroCF/benchmark/outputs/**/raw/
+BalatroCF/benchmark/outputs/**/checkpoints/
+BalatroCF/benchmark/outputs/**/traces/
+BalatroCF/benchmark/outputs/**/logs/

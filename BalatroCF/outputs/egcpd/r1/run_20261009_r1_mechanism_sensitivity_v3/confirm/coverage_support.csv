@@ -1,0 +1,21 @@
+stratum,batch_id,kappa,beta,candidate_count,strong_count,gamma_mean,gamma_max,reachable_states,parents_attempted,parent_eligibility_rule
+LOW_SYNERGY,r1_confirm_low_synergy-b00,4,0.5,48,0,0.0018994140625000014,0.02640625000000002,990,58,same t/held/catalog reachable money delta with identical canonical legal action set
+LOW_SYNERGY,r1_confirm_low_synergy-b01,4,0.25,48,0,0.0006095377604166662,0.00777343749999998,1056,61,same t/held/catalog reachable money delta with identical canonical legal action set
+LOW_SYNERGY,r1_confirm_low_synergy-b02,4,0.0,48,0,0.0,0.0,1080,54,same t/held/catalog reachable money delta with identical canonical legal action set
+LOW_SYNERGY,r1_confirm_low_synergy-b03,4,0.5,48,0,0.003123372395833333,0.04453125000000002,1071,61,same t/held/catalog reachable money delta with identical canonical legal action set
+LOW_SYNERGY,r1_confirm_low_synergy-b04,0,0.0,48,0,0.0016210937499999995,0.021875000000000033,960,64,same t/held/catalog reachable money delta with identical canonical legal action set
+LOW_SYNERGY,r1_confirm_low_synergy-b05,0,0.5,48,0,0.0007324218750000012,0.01171875,1020,63,same t/held/catalog reachable money delta with identical canonical legal action set
+LOW_SYNERGY,r1_confirm_low_synergy-b06,4,0.0,48,0,0.0006510416666666678,0.031250000000000056,1008,59,same t/held/catalog reachable money delta with identical canonical legal action set
+LOW_SYNERGY,r1_confirm_low_synergy-b07,4,0.25,48,0,0.00402099609375,0.04999999999999999,984,58,same t/held/catalog reachable money delta with identical canonical legal action set
+LOW_SYNERGY,r1_confirm_low_synergy-b08,4,0.0,48,1,0.008020833333333336,0.0656250000000001,1032,68,same t/held/catalog reachable money delta with identical canonical legal action set
+LOW_SYNERGY,r1_confirm_low_synergy-b09,0,0.5,48,0,0.0,0.0,1158,53,same t/held/catalog reachable money delta with identical canonical legal action set
+HIGH_SYNERGY,r1_confirm_high_synergy-b10,12,0.25,48,1,0.005551757812499995,0.09999999999999998,1053,59,same t/held/catalog reachable money delta with identical canonical legal action set
+HIGH_SYNERGY,r1_confirm_high_synergy-b11,12,0.0,48,3,0.009967447916666662,0.0625,948,92,same t/held/catalog reachable money delta with identical canonical legal action set
+HIGH_SYNERGY,r1_confirm_high_synergy-b12,12,0.5,48,0,0.0020996093749999986,0.046874999999999944,1107,54,same t/held/catalog reachable money delta with identical canonical legal action set
+HIGH_SYNERGY,r1_confirm_high_synergy-b13,12,0.25,48,1,0.002566731770833335,0.0546875,1035,56,same t/held/catalog reachable money delta with identical canonical legal action set
+HIGH_SYNERGY,r1_confirm_high_synergy-b14,8,0.5,48,0,0.0009602864583333355,0.025781250000000033,1083,54,same t/held/catalog reachable money delta with identical canonical legal action set
+HIGH_SYNERGY,r1_confirm_high_synergy-b15,8,0.25,48,1,0.003017578125,0.10652343749999998,1047,61,same t/held/catalog reachable money delta with identical canonical legal action set
+HIGH_SYNERGY,r1_confirm_high_synergy-b16,12,0.25,48,0,0.0013704427083333342,0.025781249999999978,1095,60,same t/held/catalog reachable money delta with identical canonical legal action set
+HIGH_SYNERGY,r1_confirm_high_synergy-b17,8,0.5,48,1,0.003118489583333332,0.0534375,1116,57,same t/held/catalog reachable money delta with identical canonical legal action set
+HIGH_SYNERGY,r1_confirm_high_synergy-b18,12,0.25,48,0,0.00044596354166666813,0.015546875000000071,1044,61,same t/held/catalog reachable money delta with identical canonical legal action set
+HIGH_SYNERGY,r1_confirm_high_synergy-b19,8,0.25,48,3,0.010010579427083338,0.078125,1041,68,same t/held/catalog reachable money delta with identical canonical legal action set

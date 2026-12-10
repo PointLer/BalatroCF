@@ -1,0 +1,81 @@
+stage: "A.6 small engineering/collection smoke — PROPOSED, NOT STARTED"
+status: "WAITING_FOR_EXPLICIT_USER_AUTHORIZATION"
+purpose: >-
+  Verify the current fixed-seed game start, decision capture, readiness gate,
+  and checkpoint recovery across the three already-implemented collection
+  policies. This is an engineering/descriptive replication only, not a
+  held-out predictive-validity test.
+protocol:
+  version: "BCF-PROTOCOL-001 + BCF-A5-EVAL-v1.0"
+  environment_manifest: "../run_20261129_stage_a5_live_01/config/environment_manifest.json"
+  environment_manifest_sha256: "D36FB8B55403305287754537466CBE2902EF29AEEDA2796A58580AF353F700A9"
+  evaluation_protocol: "evaluation_protocol_v1.md"
+  evaluation_protocol_sha256: "87950654967F94A445D57F5B5E15AC0037DC4399E56298394AAA4E1CCD281222"
+  deck: "RED"
+  stake: "WHITE"
+  action_interface: "balatrobot-1.5.1-openrpc-1.3.2-plus-live-verified-pack"
+  observation_schema: "balatro-observation-v3-stage-a5-no-seed-no-runtime-card-id"
+seeds:
+  status: "existing seeds; previously used; not independent held-out data"
+  values:
+    - "SFQC9MERQW8"
+    - "SFQUJBM6KCS"
+  selection_note: >-
+    Both have existing, recoverable project data. Reuse is solely for small
+    engineering replication and must not be described as new or held-out.
+configurations:
+  - id: "G0_random_legal"
+    implementation: "existing RandomLegalAgent semantics; deterministic run-local policy RNG"
+    policy_seed: 20261117
+    rng_key: "policy_seed:game_seed:step_index:repeat_index"
+    source: "benchmark/src/balatro_cf/agents.py"
+    source_sha256: "7367B71338F38B294F8B741F6BF371C74CF38744BA253974743B06B37B8086F7"
+  - id: "G1_greedy_economy"
+    implementation: "existing GreedyEconomyAgent"
+    shop: "cheapest affordable verified shop item; otherwise next_round"
+    nonshop: "existing first-legal-action behavior; do not change"
+    source: "benchmark/src/balatro_cf/agents.py"
+    source_sha256: "7367B71338F38B294F8B741F6BF371C74CF38744BA253974743B06B37B8086F7"
+  - id: "G2_public_hand_greedy"
+    implementation: "existing public-hand heuristic v2.0 in nonshop phases + GreedyEconomyAgent in SHOP"
+    nonshop_source: "benchmark/src/balatro_cf/nonshop_v2.py"
+    nonshop_source_sha256: "B2FFD71E0179F5F866ED03881DBF752F0BD9F9BC0B19ADAF365B55DC9CE42F7D"
+    shop_source: "benchmark/src/balatro_cf/agents.py"
+    shop_source_sha256: "7367B71338F38B294F8B741F6BF371C74CF38744BA253974743B06B37B8086F7"
+schedule:
+  maximum_games: 6
+  order:
+    - ["SFQC9MERQW8", "G0_random_legal"]
+    - ["SFQC9MERQW8", "G1_greedy_economy"]
+    - ["SFQC9MERQW8", "G2_public_hand_greedy"]
+    - ["SFQUJBM6KCS", "G1_greedy_economy"]
+    - ["SFQUJBM6KCS", "G2_public_hand_greedy"]
+    - ["SFQUJBM6KCS", "G0_random_legal"]
+  note: "All three configurations run on both same seeds; results remain paired by seed."
+collection:
+  target_ante_buckets: [1, 3, 5, 7]
+  primary_capture: "first SHOP decision checkpoint per reachable target Ante; other phases exploratory"
+  maximum_steps_per_game: 400
+  readiness_gate: "play_ready=true, phase SELECTING_HAND, legal action rechecked; use finite polling and preserve all waits"
+  checkpoint_validation: "save/load exact full hash where available; otherwise require documented phase-active projection, exact legal-action set, exact indexed target identities, and stable repeated loaded-root hash"
+budgets:
+  total_wall_clock_seconds_from_first_health: 3600
+  per_game_wall_clock_seconds: 600
+  rpc_timeout_seconds_upper_bound: 120
+  remaining_budget_enforced_per_rpc: true
+  maximum_state_changing_rpc_attempts: 3000
+  stop_rule: >-
+    Stop starting new games at the 60-minute hard cap. Stop the batch on an
+    action/schema/recovery integrity error. Do not replace seeds or extend runs.
+    A game stopped at its 10-minute cap or batch cap has censored/missing outcome,
+    never a natural loss. Preserve its partial trajectory and costs.
+analysis_limits:
+  llm_calls: 0
+  formal_predictive_validity: false
+  stage_b: false
+  fisher_oed_irt: false
+  interpretation: >-
+    This six-cell reused-seed smoke can establish execution/capture feasibility
+    and describe observed state coverage only. It cannot pass the 20-seed Stage A,
+    the 100-seed Stage B pilot, or held-out predictive-validity gates.
+authorization: "Do not execute until the user explicitly authorizes Stage A.6."

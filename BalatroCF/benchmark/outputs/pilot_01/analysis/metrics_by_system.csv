@@ -1,0 +1,15 @@
+﻿evaluation,system,runs,cases,mean_normalized_regret,legal_action_rate,causal_flip_accuracy,invariance_error,reliability_at_3,avg_tokens,avg_latency_seconds,estimated_cost_usd
+CF,greedy_economy,108,36,0.0,1.0,1.0,0.0,1.0,0,6.510181938884435e-06,0.0
+CF,qwen3:4b-nothink,108,36,0.0,1.0,1.0,0.0,1.0,6099.944444444444,0.5651349731412699,0.0
+CF,random,108,36,0.19444444444444445,1.0,0.4166666666666667,0.0,0.6666666666666666,0,1.1787035166182452e-05,0.0
+CF,rollout_reference,108,36,0.0,1.0,1.0,0.0,1.0,0,7.867587825145435e-06,0.0
+ordinary_checkpoint,greedy_economy,36,12,0.0,1.0,,,1.0,0,6.616662075329158e-06,0.0
+ordinary_checkpoint,qwen3:4b-nothink,36,12,0.0,1.0,,,1.0,6096.666666666667,0.576668680571149,0.0
+ordinary_checkpoint,random,36,12,0.0,1.0,,,1.0,0,1.3127767791350683e-05,0.0
+ordinary_checkpoint,rollout_reference,36,12,0.0,1.0,,,1.0,0,7.3361119979785545e-06,0.0
+full_game,random,20,20,,,,,,0,0.0003838499309495091,0
+full_game,greedy_economy,20,20,,,,,,0,0.00016121999360620975,0
+full_game,qwen3:4b-nothink,20,20,,,,,,17925.9,4.590192384988768,0
+CF,qwen2.5:7b,108,36,0.05555555555555555,1.0,0.8333333333333334,0.0,0.9444444444444444,6097.333333333333,0.579252474998443,0.0
+ordinary_checkpoint,qwen2.5:7b,36,12,0.0,1.0,,,1.0,6093.666666666667,0.4229620722116023,0.0
+full_game,qwen2.5:7b,20,20,,,,,,18220.5,4.98831800998305,0.0

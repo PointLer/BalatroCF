@@ -1,0 +1,15 @@
+﻿metric,value,unit,notes
+live_rpc_logged,69,requests,逐请求明细见 logs/live_rpc_calls.jsonl。
+preflight_read_only_rpc,10,requests,执行记录统计；逐项时间戳未全部持久化。
+total_rpc_observed,79,requests,69条逐项记录 + 10条只读预检查。
+state_changing_rpc,31,attempts,包含 load 与最后恢复 MENU；上限60。
+environment_action_rpc,20,attempts,不含 load/menu/screenshot；上限60。
+logged_rpc_failures,0,requests,所有已记录 RPC 成功。
+tracked_live_window,12.795,minutes,首条已记录状态改变 RPC 2026-11-29T13:30:02.995701+00:00 至最后一条 2026-11-29T13:42:50.684915+00:00；预检查的逐项时间戳缺失。
+full_game_attempts,0,games,没有运行完整对局。
+new_seed_count,0,seeds,只使用历史 checkpoints。
+llm_api_calls,0,calls,未调用模型。
+forward_trace_actions,5,actions,不超过12。
+replay_trace_actions,5,actions,不超过12。
+forward_effective_decisions,4,decisions,强制阶段过渡不计入。
+loaded_original_user_save,0,files,仅 load run-local copies of historic checkpoints。

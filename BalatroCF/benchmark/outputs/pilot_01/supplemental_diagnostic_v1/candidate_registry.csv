@@ -1,0 +1,6 @@
+candidate_id,pair_id,family,split,stage_a_status,stage_b_status,reference_status,rejection_reason,checkpoint_hash_base,checkpoint_hash_causal,checkpoint_hash_control,notes
+SUPP-AUDIT-MONEY-20260913,SUPP-AUDIT-MONEY-20260913,money_threshold,dev,feasibility_only,not_run,not_run,independent_reference_not_confirmed,,,"Prior real-RPC feasibility evidence only; not a supplemental pair"
+SUPP-AUDIT-HANDS-20260913,SUPP-AUDIT-HANDS-20260913,hands_discards,dev,feasibility_only,blocked,not_run,phase_reset_or_engine_replay_pending,,,"Live setter response recorded; downstream play/discard replay unavailable"
+SUPP-AUDIT-DISCARDS-20260913,SUPP-AUDIT-DISCARDS-20260913,hands_discards,dev,feasibility_only,blocked,not_run,phase_reset_or_engine_replay_pending,,,"Live setter response recorded; downstream play/discard replay unavailable"
+SUPP-SLOT-20260915,SUPP-SLOT-20260915,joker_slot_pressure,dev,not_started,not_run,not_run,intervention_impurity,,,"Action-induced slot construction would confound money/Joker/inventory"
+SUPP-PROPERTY-20260915,SUPP-PROPERTY-20260915,joker_property,dev,api_declared,not_run,not_run,live_add_branch_pending,,,"Installed add endpoint accepts edition/eternal/perishable/rental; live branch purity audit blocked"

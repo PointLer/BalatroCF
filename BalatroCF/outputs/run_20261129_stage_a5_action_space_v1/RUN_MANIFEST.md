@@ -1,0 +1,23 @@
+# Run manifest
+
+- Run ID: `run_20261129_stage_a5_action_space_v1`
+- Run type: isolated Stage A.5 action-space and probe-qualification engineering audit.
+- Status: `PARTIAL_BLOCKED_LIVE_ENGINE`; all 13 archived checkpoint artifacts were re-audited, optional collector hooks were tested locally, and no current-engine operation was performed.
+- Working directory: `D:\D_Desktop\CDC23重投\BalatroCF`.
+- User instruction source: `EXECUTION_PROMPT.md`, SHA-256 `37860A62A6837C2381DD9C3078F05AD5294D0C638DEAB4DFB667EACCD62652A0`.
+- Scientific plan fingerprint: `EXPERIMENT_PLAN.md` SHA-256 `7B7731392804563F8747091FDFA9DC8DACF0F8815832EFB0D2AAE2014E20E6FD`; current `CODEX_NEXT_RUN.md` SHA-256 `0D1246455DAADAC908E21B4BCFDEFFD43A03C5E3297AC7FF7BA0D68D2380F6E5`. Neither was edited.
+- Historical sources (read-only): run82 and run83 candidate manifests, state/observation files, checkpoints, environment manifests, and raw full-game traces. Source SHA-256 values are in `data/offline_audit_summary.json`; all checkpoint file hashes and state hashes were rechecked.
+- Existing records: 13 checkpoints (8 Ante 1, 5 Ante 3). All 13 checkpoint hashes, raw state hashes, historic observation reconstructions, and historic restore audits matched. Historical trace rows contain one successful executed action plus a successor hash per checkpoint.
+- Current runtime preflight: Balatro executable `E:\Software\Steam\steamapps\common\Balatro\Balatro.exe` exists (file version `11.5 r1`); `Mods` directory absent; `version.dll`/Lovely absent; Balatro and Steam process count 0; TCP 12346 has no listener. No startup, state-changing RPC, or live RPC request was issued.
+- Frozen environment reference: run82/run83 archived manifests identify Balatro 11.5 r1 build 17459173, Lovely 0.10.0, Steamodded 26.829.0, DebugPlus 1.5.3, BalatroBot 1.5.1. This is historical provenance, not a claim about the current installed runtime.
+- Code changes: versioned opt-in action surface in `benchmark/src/balatro_cf/action_space.py`; decision trace recorder in `benchmark/src/balatro_cf/decision_capture.py`; optional hooks in `benchmark/src/balatro_cf/full_game.py`; ten new unit/integration tests in `benchmark/tests/test_action_space_stage_a5.py`.
+- Final source SHA-256: `action_space.py` `536B8DF40F96D8CA5125DF755A453C4ED5C2491B4A0F545C6016ED424D69D133`; `decision_capture.py` `130C6C4CA2E8B16FFB6F2B64D756E29839392217114EA0E28614439B47815B5C`; `full_game.py` `FCF9E63F666F9EF39AB4A1E5908667DD6D14CDD3DF15F04045028543989A3574`; Stage A.5 tests `342CD98DA82CEBD26496F3A49EEF8488FAAD1EC63F547160B46FE7BB5D3327D2`; audit script `0D548360AE0741A6046CD51A1916ED000ED5F18D141C7F12B1FB6FE8638167CD`.
+- Offline action accounting: 13/13 states are statically classified as multi-action decision states in the v2 surface. The 8 Ante 1 states change from 2 categories/3 instances to 4 categories/6 rule-selectable instances. The 5 Ante 3 states change from 1/1 to 4/5. New static additions: 26 `buy(pack)` instances, 5 affordable `buy(voucher)` instances, 13 `reroll` instances. Uncertain `sell`/`use` instances remain CANDIDATE; unaffordable vouchers are REJECTED. None of the new action families received live engine verification in this run.
+- Exact historical execution evidence: 8 successful `buy(card=i)` actions and 5 `next_round` actions, each matched to the checkpoint parent hash and a successor hash. These are historic same-state execution records, not fresh Stage A.5 replays.
+- Offline policy selection smoke: 13 checkpoints × 3 existing rules = 39 selections; 39/39 selected from the static RULE_VALIDATED action list. No action was executed. This is not model-quality or game-performance evidence.
+- 13/13 semantic state hashes are distinct; eight root identifiers are represented because one seed was collected under two policies. No exact duplicate public state was found in this 13-checkpoint set.
+- Software test: `pytest -q benchmark/tests` → 65 passed. A first integration test run exposed a recorder import-shadowing defect; the defect was fixed and the complete suite then passed. Tests use fixtures for new behavior.
+- Runtime cost: 0 game attempts; 0 state-changing RPC; 0 model/API calls; 0 live engine minutes. Offline audit script measured 0.457 seconds; full test suite measured 0.53 seconds on the final run. Prior historical runtime costs were not charged to this run.
+- Git repository metadata is absent in this project directory; source changes are fingerprinted by SHA-256 and listed in `CHANGELOG.md`.
+- Protocol decision: preserve the frozen old action provider by default. Stage A.5 action enumeration is opt-in, exposed as `stage_a5_legal_actions_for_state`.
+

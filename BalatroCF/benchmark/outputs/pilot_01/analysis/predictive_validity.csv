@@ -1,0 +1,5 @@
+﻿system,cf_mean_normalized_regret,ordinary_mean_normalized_regret,full_game_mean_steps,full_game_all_terminal,note
+random,0.2037037037037037,0.0,9.2,True,"Exploratory association; 3 systems, all full-game outcomes were losses; not confirmatory."
+greedy_economy,0.0,0.0,5.6,True,"Exploratory association; 3 systems, all full-game outcomes were losses; not confirmatory."
+qwen3:4b-nothink,0.0,0.0,7.3,True,"Exploratory association; 3 systems, all full-game outcomes were losses; not confirmatory."
+qwen2.5:7b,0.05555555555555555,0.0,9.0,True,"Exploratory association; four systems, all full-game outcomes were losses; not confirmatory."

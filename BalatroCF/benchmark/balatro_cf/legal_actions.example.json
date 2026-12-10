@@ -1,0 +1,7 @@
+[
+  {"action": "buy", "arguments": {"card": 0}},
+  {"action": "buy", "arguments": {"voucher": 0}},
+  {"action": "reroll", "arguments": {}},
+  {"action": "sell", "arguments": {"joker": 0}},
+  {"action": "next_round", "arguments": {}}
+]

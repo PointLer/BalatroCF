@@ -1,0 +1,32 @@
+protocol_id: c_pilot_01
+protocol_version: '2.0'
+legacy_policy: read_only
+case_prefix: CP1-
+scope: shop_policy_with_fixed_nonshop_controller
+main_phase: SHOP
+primary_families_priority: [money_economic, joker_property]
+resource_family_role: engine_validation_only
+excluded_families: [joker_slot_pressure]
+sampling:
+  smoke_parent_initial: 12
+  smoke_parent_cap: 20
+  smoke_eligible_groups_min: 6
+  smoke_seed_clusters_min: 3
+validity:
+  shop_fidelity_checkpoints: 20
+  shop_fidelity_required_passes: 20
+  replay_repeats_per_branch: 3
+  primary_requires_identical_canonical_action_set: true
+reference:
+  horizon_blinds: 2
+  reward_definition: 0.70_clear_two_blinds_plus_0.20_chip_ratio_plus_0.10_economy
+  continuation_policy: FrozenRandomHandPolicy
+  common_seed: 20260901
+  screening_continuations_per_action: 10
+  identical_replays_are_independent_samples: false
+  unique_best_action_required: false
+  best_action_flip_required: false
+permissions:
+  additional_paid_api_budget_without_existing_explicit_cap: 0
+  auto_upgrade_game_or_mods: false
+

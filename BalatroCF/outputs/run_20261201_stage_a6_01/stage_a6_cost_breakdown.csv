@@ -1,0 +1,30 @@
+﻿cost_category,count,seconds,notes
+total_wall_from_runtime_start,1,539.7922005266882,"Includes preflight health/discover, runs, restores, local waits and RPC blocking; excludes post-run report generation after final RPC."
+rpc_client_blocking_total,372,410.42499999987194,End-to-end client call blocking; not interpreted as network latency.
+local_waits,0,0,Readiness waits only; separately logged.
+environment_action_attempts,167,,Actual action RPCs; menu/start/save/load/readiness excluded.
+state_changing_rpc_attempts,203,,Includes menu/start/load and game action RPCs.
+captured_observation_records,167,35.577999999630265,"Local observation/capture time excluding RPC blocking. Includes forced transitions and terminal records, not only effective decisions."
+effective_policy_decision_states,117,,Decision classification is restricted to the actions actually presented by the frozen runner; full-space status is separately preserved.
+C_capture_trace_wall_per_unique_effective_state,113,4.029035,Capture trace wall=455.281000s divided by unique effective full semantic states; excludes checkpoint restore/branch validation and does not treat transitions/terminal records as decision states.
+C_restore_load_rpc_only_per_pass,18,1.058889,Load-call blocking=19.060000s divided by 18 PASS restore checks; excludes follow-up gamestate/hash work and is not total restore lifecycle cost.
+C_qualification_full_live_lifecycle_per_new_qualified,4,134.94805,"Conservative full A6 lifecycle budget divided by newly qualified probe count; includes pre-run runtime diagnostics and all collection/restore work, not an incremental per-probe causal attribution."
+decision_record_and_successor_writes,167,36.03099999995902,Exclusive local serialization/write time after action; successor RPC time is accounted under RPC.
+policy_compute,162,0.3080000000772998,Time inside frozen policy choice functions; excludes readiness checks and RPC.
+readiness_gate_rpc_and_checks,58,2.39699999964796,"play_ready/gamestate RPC time is also in RPC method rows; this row is a nested diagnostic, not additive."
+restorable_checkpoints,18,,See per-call load/gamestate RPCs.
+qualified_probes,4,,"New exact-root dual-action execution evidence, not strategy-quality evidence."
+rpc_method:buy,14,1.86,state_change_attempts=14; environment_action_attempts=14
+rpc_method:cash_out,13,27.124,state_change_attempts=13; environment_action_attempts=13
+rpc_method:discard,48,38.298,state_change_attempts=48; environment_action_attempts=48
+rpc_method:gamestate,86,1.67,state_change_attempts=0; environment_action_attempts=0
+rpc_method:health,4,0.079,state_change_attempts=0; environment_action_attempts=0
+rpc_method:load,23,23.763,state_change_attempts=23; environment_action_attempts=0
+rpc_method:menu,7,22.924,state_change_attempts=7; environment_action_attempts=0
+rpc_method:next_round,15,3.782,state_change_attempts=15; environment_action_attempts=15
+rpc_method:play,58,251.688,state_change_attempts=58; environment_action_attempts=58
+rpc_method:play_ready,58,0.755,state_change_attempts=0; environment_action_attempts=0
+rpc_method:rpc.discover,3,0.125,state_change_attempts=0; environment_action_attempts=0
+rpc_method:save,18,0.452,state_change_attempts=0; environment_action_attempts=0
+rpc_method:select,19,23.359,state_change_attempts=19; environment_action_attempts=19
+rpc_method:start,6,14.546,state_change_attempts=6; environment_action_attempts=0

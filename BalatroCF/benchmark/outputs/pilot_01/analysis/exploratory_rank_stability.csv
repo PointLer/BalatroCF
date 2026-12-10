@@ -1,0 +1,13 @@
+evaluation,budget,spearman_vs_full,kendall_vs_full,rank_reversal_rate,rank_ci_width
+full_game,4,0.5,0.3333333333333333,0,
+ordinary_checkpoint,4,-0.5,,1.0,
+Balatro-CF,4,-0.5,0.0,1.0,
+full_game,8,1.0,1.0,0,
+ordinary_checkpoint,8,0.5,,0.6666666666666666,
+Balatro-CF,8,-1.0,-1.0,0.6666666666666666,
+full_game,12,1.0,1.0,0,
+ordinary_checkpoint,12,0.5,,0.6666666666666666,
+Balatro-CF,12,-1.0,-1.0,0.6666666666666666,
+full_game,20,1.0,1.0,0,
+ordinary_checkpoint,20,0.5,,0.6666666666666666,
+Balatro-CF,20,-1.0,-1.0,0.6666666666666666,

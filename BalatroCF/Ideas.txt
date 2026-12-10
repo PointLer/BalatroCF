@@ -1,0 +1,53 @@
+9.29
+Engine-Grounded Counterfactual Probe Discovery for Compact Agent Evaluation
+研究如何从可执行环境中，以可控成本发现并验证具有真实决策意义的反事实测试，再检验这些测试能否组成有效的紧凑评测。
+
+总体上，我们研究的是“预算受限的高效评测／主动测试设计”这一经典问题的变体。 更具体地说：
+面对一个固定的智能体，怎样只执行少量精心选择或构造的测试，就获得可靠的性能测量，而不必反复运行大量完整任务？
+
+这个母问题可以沿着 Active Testing（主动测试） 和 Benchmark Compression（基准压缩） 两条研究线理解。我们的变化在于：测试题不完全来自现成题库，而是从可执行环境中生成；题目的决策依据也需要付出引擎执行成本才能确认。 前两条线已有明确研究基础，后面的生成与认证是我们准备研究的增量。
+
+这是主动测试与基准压缩在可执行Agent环境中的一个生成式变体；我们要研究的核心增量，是如何可靠且经济地发现有真实决策意义的新测试，而不是仅仅从现有题库中少抽几道题。
+
+9.30
+我建议把论文的核心贡献收窄成三点：
+1. Engine-grounded probe discovery：从真实可执行环境自动寻找动作集合保持不变、但相对动作价值变化的状态对。
+2. Decision-relevant causal certification：用独立 continuation 认证反事实是否真正改变经济决策，而不是只改变表面叙述。
+3. Compact agent evaluation：验证少量 probe 是否能以较低成本预测未见模型和未见 seed 的长期游戏表现。
+
+10.1
+当前balatro实验：扩展独立 parent，并为候选接入真实 reference-Q / Gamma 认证
+把强化学习或 fitted-Q 用作低成本搜索器：
+新 seed parent
+→ 提取公开状态特征
+→ learned Q 预测哪些 money 干预可能改变动作价值
+→ 生成候选 pair
+→ 真实 RPC 执行
+→ 冻结 reference-Q 重新评估
+→ 用真实 Gamma/CI 认证
+候选搜索可以最大化：
+预测 Gamma
++ Q 不确定性
++ parent 新颖性
+但最终仍必须用真实引擎 rollout 计算：
+Q_base(action)
+Q_causal(action)
+Gamma
+
+10.7存档
+这是目前的工作汇报，总体来说我们的研究思路是现在无llm情境下研究多场景的高效probe discovery算法（与其他算法对比说明我们能高效地发现关键决策点并根据这些决策点形成小题集）并作为这份工作的核心创新点，然后测试不同llm在这些probe上的表现以二次验证我们算法的能力，顺便说明我们这套算法能面向measure validity的痛点，但是当前的问题在于小丑牌这个环境决策比较复杂，第一阶段如果不引入llm似乎很难证明我们probe的效果，而且目前还没有引入很多domain knowledge比如我刚刚让你调查的那些，导致算法推进有些没有方向。请你给出接下来的总体目标以及下一步的实验方法
+
+你的总体方向是对的：第一阶段应把“高效发现并认证决策测试”做成核心方法，而不是继续比较谁更会玩Balatro。 但需要修正两个认识：
+第一，不使用LLM，不等于只能使用random或简单greedy。 我们需要的是能兑现目标机制、可以核验的reference，而不是先训练一个世界级Balatro玩家。
+第二，后续LLM实验不能只是“顺便展示”。 如果论文保留 Compact Agent Evaluation，就必须证明生成的小题集对未见Agent确有测量价值。第一阶段证明“题目关系真实、发现更省成本”；第二阶段证明“这些题值得用于评测”。两者不能互相替代。
+我已将总体目标、具体方法和下一轮工作包整理为一份阶段实施文件：
+它作为现有 EXPERIMENT_PLAN.md 的实施补充，不再另起一份总体研究方案。
+
+10.8 可能要推翻当前的实验方案
+真正好的Agent评测probe，不一定是环境中决策价值变化最大的probe，而是对目标Agent族的长期表现最有测量信息的probe？
+如果接受，我们就要开始研究这两者之间的关系，而不是继续把“找到更大的 \(\Gamma\)”当作最终目标。
+我认为这不是第四项贡献，而是让原有三项贡献真正连成一篇论文的缺失环节。
+最核心的科学问题可以浓缩为一句：
+Can we discover evaluation-informative decisions from environment dynamics alone, and what additional assumptions or calibration are necessary for their validity on unseen agents?
+
+这可能才是 Balatro-CF 从一套游戏状态干预工具，变成一篇真正有方法学深度的Agent Evaluation论文的关键。

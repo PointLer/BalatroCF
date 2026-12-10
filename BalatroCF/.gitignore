@@ -1,0 +1,5 @@
+# Local credentials: never commit or bundle these files.
+/.secrets/
+.env
+.env.*
+!.env.example

@@ -1,0 +1,9 @@
+[
+  {
+    "agent_id": "openai-gpt-5",
+    "seed": "REPLACE_WITH_TEST_SEED",
+    "ante_num": 4,
+    "round_num": 2,
+    "won": false
+  }
+]
