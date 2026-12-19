@@ -1,3 +1,7 @@
+> **[HISTORICAL / SUPERSEDED — 2026-12-11]**
+> 本文档为 2026-10-07 围绕旧主线 `EGCPD` 编写的阶段实施补充，**已被替代**；完整归档副本见 [NEXT_PHASE_PLAN_20261007.md](notes/archive/protocols/NEXT_PHASE_PLAN_20261007.md)。
+> 当前总体科学方案请查看 [EXPERIMENT_PLAN.md](EXPERIMENT_PLAN.md)（`CAEV-0.1`），当前唯一执行入口请查看 [CODEX_NEXT_RUN.md](CODEX_NEXT_RUN.md)。以下正文原样保留，仅作历史审计参考。
+
 # Balatro-CF｜下一阶段目标与实验方法
 
 > **固定主线：Engine-Grounded Counterfactual Probe Discovery for Compact Agent Evaluation。**

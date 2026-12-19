@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-12-11 — Research realignment to CAEV-0.1 and repository revision (B0-R awaiting authorization)
+
+- Realigned active scientific direction from `EGCPD-1.1` (counterfactual probe discovery) to `CAEV-0.1` (*When Do Short Evaluations Misrank Long-Horizon Agents? Contrast-Aware Evaluation under Budget Constraints*, `PROPOSED / NOT VALIDATED`), shifting from repeated environment engineering to falsifiable scientific hypothesis testing (H1–H4 / Gates G1–G5).
+- Archived superseded documents intact under `notes/archive/`: `EXPERIMENT_PLAN_EGCPD-1.1_20261008.md`, `CODEX_NEXT_RUN_A6_COMPLETE_20261201.md`, `PLAN_CRITIQUE_EGCPD-1.0.md`, and `NEXT_PHASE_PLAN_20261007.md`.
+- Saved the proposed offline Stage B0-R execution protocol at `试验方案/B0R_CONTRAST_EVALUATION.md`; kept `CODEX_NEXT_RUN.md` in `WAITING_FOR_AUTHORIZATION` (no B0-R run executed in this documentation revision).
+- Added nearest-neighbor literature and novelty-risk matrix (`notes/contrast_eval_related_work.md`), updated red-team critique (`PLAN_CRITIQUE.md`), updated `PROJECT_PROGRESS.md` with the scientific gate matrix and explicit A.6 statistical denominators (`113` unique effective decision states, `10` unique candidate roots across `18/18` restores), and added root `REPRODUCIBILITY.md` distinguishing the public lightweight snapshot, full offline archive, and new B0-R execution path.
+- Preserved all historical runs in `outputs/`, `benchmark/outputs/pilot_01/`, `configs/egcpd/protocol_lock.json`, and `BCF-A5-EVAL-v1.0` strictly read-only.
+
+## 2026-12-01 — Stage A.6 completed (offline summary rebuild after reporting bug; Stage B draft only)
+
+- Executed 6 fixed Seed × rule-policy trajectories (`SFQC9MERQW8`, `SFQUJBM6KCS` × G0/G1/G2; RED/WHITE; no LLM, no new Seed) on user-started Steam Balatro in confirmed `Balatro_CF_TEST` profile under frozen `BCF-A5-EVAL-v1.0`, after resolving initial save-guard/launcher diagnostics. Profile 1 `profile.jkr`/`save.jkr`/`meta.jkr` SHA-256 hashes matched accepted baseline before and after collection.
+- Recorded 5 natural losses and 1 G2 trace budget-censored at the 80-action cap (Ante 3, not a natural loss); 167 state records (117 effective decision records, 113 unique effective decision semantic states, 159 unique full semantic states/observations), 18/18 checkpoint restore passes mapping to 10 unique candidate roots, 5/6 alternate branches executed, and 4 new restricted-scope QUALIFIED probes (separate from A.5's 3 QUALIFIED / 12 PARTIAL).
+- Total A.6 live budget used: 539.792 s / 3600 s, 372 RPC calls, 0 RPC errors. Runner exited nonzero only in offline summary generation (`checkpoint_rows` undefined) after safe MENU cleanup; raw traces remained intact, a narrow reporting fix and offline rebuild (`scripts/rebuild_a6_summaries.py`) passed without rerunning the game.
+- Evidence: `outputs/run_20261201_stage_a6_01/stage_a6_final_report.md` (top section authoritative; earlier preflight/block history preserved at bottom), `stage_a6_policy_comparison.md`, `stage_a6_cost_breakdown.csv`, and unauthorized offline draft `stage_b_proposed_protocol.md`.
+
+## 2026-11-29 — Stage A.5-Close completed and BCF-A5-EVAL-v1.0 frozen
+
+- Completed Stage A.5-Close (`outputs/run_20261129_stage_a5_close_01/`), validating `SELECTING_HAND` play/discard branches (`play(cards=[0])` / `discard(cards=[1])`) and 1/1 play replay from restored hand checkpoint, documenting the empty-inactive-section serialization delta between pre-save and post-load hashes, and certifying 3 restricted-scope QUALIFIED probes in total under A.5 (separate from 12 PARTIAL candidates).
+- Froze restricted local evaluation protocol `BCF-A5-EVAL-v1.0` (`outputs/run_20261129_stage_a5_close_01/evaluation_protocol_v1.md`, SHA-256 `87950654967F94A445D57F5B5E15AC0037DC4399E56298394AAA4E1CCD281222`); 67 unit tests passed.
+
 ## 2026-11-29 — Stage A.5-Live completed; Stage A.6 awaiting authorization
 
 - Live runtime matched the archived environment (Balatro 11.5 r1/build 17459173, Lovely 0.10.0, Steamodded 26.829.0, DebugPlus 1.5.3, BalatroBot 1.5.1); RPC health and real gamestate worked without restarting or reinstalling dependencies.

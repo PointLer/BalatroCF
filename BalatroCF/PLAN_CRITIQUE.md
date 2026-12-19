@@ -1,34 +1,45 @@
-# EGCPD-1.0 critical plan review
+# CAEV-0.1 / Stage B0-R 红队批判审查
 
-## Verdict
+**版本：2026-12-11｜状态：OPEN RED-TEAM CHECKLIST**
+原 `EGCPD-1.0` 批判审查全文已完整归档至 [PLAN_CRITIQUE_EGCPD-1.0.md](notes/archive/protocols/PLAN_CRITIQUE_EGCPD-1.0.md)（其中关于 `CODEX_NEXT_RUN.md` 仍为 D7 的历史判断已过时，仅作审计留存，不改写为当前事实）。
 
-`CONDITIONAL_GO`: the central question is scientifically worthwhile and potentially suitable for a CCF-A full paper, but the current document is a research strategy, not yet a frozen executable protocol. Start only with S0/S1; do not start Balatro model ranking or C-PRED/C-INC yet.
+---
 
-## Strengths
+## 总体判断
 
-- Separates probe discovery, relation certification, compression, and external prediction instead of treating one score as validity.
-- Correctly distinguishes deterministic-conditional Balatro reference from a public-information expectation.
-- Includes generation controls, query ledgers, negative candidates, held-out model/seed splits, and cost accounting.
-- Reframes the contribution from a Balatro-only benchmark to an engine-grounded probe-discovery method.
+`CAEV-0.1` 将主线从“扩大反事实题库与环境工程”转向“检验短期评测是否系统性误判长期性能、配对路径继续是否改善预算受限策略比较”，问题聚焦更清晰、风险边界更诚实。但目前**仍未取得任何新方向的实证或理论通过证据**；在进入 B1/B2 或正式 ICML 2027 写作前，必须逐项正面回答以下六个阻塞性红队问题。
 
-## Blocking revisions before formal experiments
+---
 
-1. **Execution mismatch.** The root `CODEX_NEXT_RUN.md` still contains the historical D7 instruction. A new narrow S0/S1 execution instruction is required; historical D7 files must remain immutable.
-2. **EGD-v0 is not implemented.** The proposal names an acquisition heuristic but no executable candidate schema, queue state, cache key, or deterministic tie-break implementation exists.
-3. **Predictive success is under-specified.** Before C-PRED/C-INC, freeze the external target, primary MAE comparison, fold construction, missingness rule, and minimum effect/interval interpretation. A positive point estimate alone is not success.
-4. **Balatro information condition.** Current Balatro values are deterministic conditional on a full checkpoint and continuation policy. They can certify that conditional task, not the public-information expected value. This limitation must stay in every Balatro claim.
-5. **Threshold calibration.** `gamma=0.05` and the suggested candidate/batch sizes are design choices, not justified constants. S1 should treat them as pilot parameters and freeze them only before confirmation data.
-6. **Generalization evidence.** Balatro plus the exact toy resource environment is not enough for broad claims. A second executable environment is needed before claiming cross-domain transfer.
-7. **Training/evaluation distinction.** The current plan supports a compact evaluation set. A claim about a compact pretraining set would require a separate training intervention and downstream generalization experiment.
+## 六项核心批判性问题（阻塞级）
 
-## Non-blocking cautions
+1. **(i) 配对是否只是方差缩减（CRN）？何时存在独立路径信息？**
+   共同随机数（CRN）本身不是新贡献。实验必须证明：在相同任务、可比校准成本与总两侧响应成本下，直接建模配对轨迹前缀差异 $D = Y_A - Y_B$ 相对“独立估计 $Y_A$、$Y_B$ 后作差”以及“纯配对完整 MC”确实存在非平凡增量，并明确给出无效条件。
+2. **(ii) 直接把 ACES 应用于配对差异 $D$ 是否已得到相同算法与理论？**
+   必须与 [ACES](https://openreview.net/forum?id=XSMfkHDSkU)（任务选择、路径内停止、IPW、方差—成本条件）以及优化的配对两级审计（如 PP-LUCB / proxy-audit）做正面公平比较。**硬门槛**：若尚未拿到 ACES 全文与定理细节，不阻塞一次小型 B0-R 离线实验，但创新性 Gate（`G4`）必须保持 `OPEN`，**绝不可在 README 或稿件中宣称新方法超越 ACES**。
+3. **(iii) Oracle 条件期望下的方差分解对学习预测器不自动成立。**
+   在有限前缀树和真实条件期望预测器下成立的 martingale 增量方差式，在替换为训练折拟合的有限样本预测器 $m_l$ 后，会引入预测器迁移偏差与方差放大。必须把“oracle 理论分解验证”与“未见策略家族的实证表现”严格分开报告。
+4. **(iv) R0/R1 三阶段环境深度过浅（$H = 3$）。**
+   三阶段采购模拟器最多作为**机制验证与反例/边界检验**，不能包装成长程 LLM Agent 任务。若 B0-R 有信号，仍必须通过合法可访问的带终局标签真实公共轨迹（B1）或授权的受限 Balatro 协议（B2）接受外部效度检验。
+5. **(v) 公开真实轨迹通常不支持任意 checkpoint 的反事实续跑。**
+   离线 replay 仅能度量“模拟的交互步骤/token 节省”，不能等同于已发生的在线真实降本，也不能在缺少真实环境分支执行能力的公开轨迹上伪造反事实续跑。
+6. **(vi) 隐藏成本与极小继续概率风险是否全部计入？**
+   必须四栏独立记账（校准/训练、离线研究真值生成、假想在线两侧策略调用、生命周期摊销），不能隐去配对另一侧的调用费或预测器训练费；必须严格检查条件继续概率下限 $q_{\min}$ 导致的累计到达概率 $p_l = \prod_{j<l} q_j$ 衰减、权重方差爆炸与有效样本量（ESS）退化。
 
-- `Gamma` certifies a reference-action contrast, not model competence or human-optimality.
-- “Same initial action set” must be checked semantically, including object identity and argument mapping; action-count equality is insufficient.
-- Candidate selection must be nested inside development folds; otherwise high-information selection can bias C-PRED/C-INC.
-- The proposed 24-candidate/10-batch and 60/100-parent scales are feasibility budgets, not power guarantees.
+---
 
-## S0/S1 acceptance gate
+## 与最近邻文献的创新风险边界
 
-Proceed to Balatro only after the exact resource environment demonstrates: (i) oracle values are independently computable, (ii) RANDOM-UNIFORM and MECH/EGD acquisition share the same candidate universe and budget, (iii) relation certificates recover known strong-contrast and negative controls, and (iv) all provenance and stopping fields are written without using model responses.
+完整文献核对表见 [notes/contrast_eval_related_work.md](notes/contrast_eval_related_work.md)。以下要素**不可包装为核心原创贡献**：
+- 标准 IPW / 增广估计公式 $Z = m_1 + \sum_{l=2}^L \frac{I_l}{p_l}(m_l - m_{l-1})$ 本身；
+- 共同随机数（CRN）方差缩减本身；
+- 标准 Hoeffding / 置信区间 / 通用最优分配公式本身；
+- 未经全文定理核对即宣称超越 ACES、RIDO、Optimal Multi-Fidelity BAI、STEP、PP-LUCB 或 MF-ABC。
 
+---
+
+## 2026-12-21 内部 Go / No-Go 止损规则
+
+- 若 E1 未发现清晰的结构性排序失配，不得编造排序失配动机（仅可在 E2 独立效率收益足够扎实的前提下重新定位）；
+- 若 E2 显示优化的配对两级审计或 ACES 适配已解释全部收益，停止堆叠复杂多阶段算法；
+- 若既无强外部真实轨迹证据，又无严格理论分离，则按止损原则不强行冲刺 ICML 2027 主会方法论文。
